@@ -1,227 +1,123 @@
-# Ecommerce Keystation
+<h1 align="center">Keystation</h1>
+<p align="center"><i>Um e-commerce de chaves digitais de jogos para Steam, PlayStation e Xbox, com cofre de chaves e reembolso automático</i></p>
 
-Repositório do projeto da A3 de Usabilidade, desenvolvimento web, mobile e jogos
+<p align="center">
+  <a href="https://luccas03x.github.io/Keystation/"><b>🔗 Acessar a Keystation no navegador</b></a>
+</p>
 
-## Tecnologias
+---
 
-**Frontend:** Node,js, Next.js, TypeScript, React, Css Modules \
-**Backend:** Node.js, Next.js, TypeScript, Prisma (ORM), Zod\
-**Banco de Dados:** PostgreSQL
+## 📌 Sobre o projeto
 
-## Organização de pastas
+A **Keystation** é uma loja virtual de **chaves digitais de jogos**. Ela foi criada como projeto da **avaliação A3** da disciplina **Sistemas de Comunicação e Redes**, na **Universidade São Judas Tadeu** (2026), pelo nosso grupo.
 
-### Frontend
+Numa loja de chaves, o cliente não recebe nada em casa: ele paga e recebe um código para ativar o jogo na Steam, na PlayStation ou no Xbox. Por isso, o projeto se preocupa com o que acontece com cada chave do começo ao fim: quando ela fica reservada para alguém, quando é entregue, quando o cliente a vê pela primeira vez e quando pode voltar ao estoque.
 
-`src/app/` onde as páginas e features ficam por módulo\
-`src/components/` componentes reutilizáveis\
-`src/utils/` funções reutilizáveis como formatadores e validadores
+A loja tem:
 
-### Backend
+- **Página inicial** com ofertas, lançamentos, mais vendidos e categorias
+- **Catálogo** com busca, filtros por gênero, plataforma, desenvolvedora e faixa de preço, ordenação e paginação
+- **Página do jogo** com trailer, galeria, requisitos de sistema, escolha da plataforma e as outras edições e DLCs do mesmo jogo
+- **Carrinho** com cupom de desconto
+- **Checkout** com Pix, cartão de crédito ou boleto (simulados), e as chaves **reservadas por 15 minutos** enquanto o pagamento não chega
+- **Cofre** ("Minhas Chaves"), onde a chave fica **oculta** até o cliente clicar em "Revelar Chave", com botão de copiar
+- **Meus Pedidos**, com o status de cada pedido e **reembolso por jogo em até 7 dias**, desde que a chave ainda não tenha sido revelada
+- **Cadastro, login e edição dos dados** da conta
+- **Central de suporte** e páginas de ajuda (termos, política de reembolso e como resgatar na Steam)
+- **Painel administrativo** para cadastrar jogos, plataformas, promoções e cupons, e acompanhar pedidos, usuários e chamados
+- **Layout responsivo**, pensado também para o celular
 
-`src/core/modules` regras de negócio (services)\
-`prisma/` schemas e migrations do banco de dados\
-`src/infra/` pasta com as ferramentas de infraestrutura usadas no projeto
+> ℹ️ **Sobre a versão no navegador:** o projeto completo precisa de um servidor Node.js e de um banco PostgreSQL. Para dar para testar a loja sem instalar nada, a pasta [`docs/`](docs/) tem uma **versão web** publicada no GitHub Pages, com os mesmos jogos, preços e regras. Nela, os pagamentos são simulados e as contas, os pedidos e as chaves ficam salvos só no navegador de quem usa. Para entrar rápido, use o botão **"Entrar com a conta de demonstração"** e teste os cupons `KEY10` e `BEMVINDO20`.
 
-## Como rodar
+## 🔑 Como funciona uma compra
 
-### 1. Pré-requisitos
+1. O cliente coloca os jogos no carrinho e confirma o pedido.
+2. Uma chave de cada jogo sai do estoque e fica **reservada** para ele por 15 minutos.
+3. Se o pagamento for aprovado, as chaves vão para o **cofre**, ainda ocultas. Se não for, o pedido é cancelado, as chaves voltam para o estoque e os jogos voltam para o carrinho.
+4. No cofre, o cliente revela a chave quando quiser ativar o jogo.
+5. Enquanto a chave não foi revelada, ele pode pedir o **reembolso** daquele jogo em até 7 dias. Se o pedido usou cupom, o desconto é dividido entre os jogos, e a chave volta para o estoque.
 
-- Node.js na versão do arquivo `.nvmrc` (com o nvm: `nvm install` e depois `nvm use`)
-- Um banco PostgreSQL 16, de um destes jeitos:
-  - **com Docker** (recomendado): só precisa do Docker instalado, o banco sobe com um comando;
-  - **sem Docker**: com o `prisma dev`, um Postgres local que vem com o Prisma (usa o PGlite) e não precisa instalar nada.
+## 🛠️ Tecnologias
 
-O frontend e o backend rodam no mesmo servidor do Next.js, então não existe um servidor separado para o backend.
+- **Front-end:** Next.js 16 (App Router), React 19, TypeScript e CSS Modules
+- **Back-end:** Next.js (Server Actions e Route Handlers), TypeScript e Zod para validação
+- **Banco de dados:** PostgreSQL 16 com o Prisma ORM
+- **Login:** sessão em cookie assinado com JWT (`jose`) e senhas com `bcryptjs`
+- **Ícones:** Lucide
+- **Testes:** Vitest, com um banco de teste separado
+- **Infraestrutura local:** Docker Compose
+- **Versão web:** HTML, CSS e JavaScript puro, publicada no GitHub Pages
 
-### 2. Instalar as dependências
+## ▶️ Como executar
 
-``` bash
+### No navegador
+
+É só abrir o [link da loja](https://luccas03x.github.io/Keystation/).
+
+### No computador
+
+Você vai precisar do [Node.js](https://nodejs.org/) (na versão do arquivo `.nvmrc`) e do [Docker](https://www.docker.com/). Também dá para rodar sem o Docker, usando o `prisma dev`.
+
+**1. Instale as dependências:**
+
+```bash
 npm install
 ```
 
-### 3. Configurar as variáveis de ambiente
+**2. Configure o ambiente.** Copie o `.env.example` para `.env` e preencha as variáveis. Para gerar o `SESSION_SECRET`:
 
-Copie o `.env.example` com o nome `.env`:
-
-``` bash
-cp .env.example .env
-```
-
-Preencha o `.env`. Exemplo com valores de desenvolvimento (troque usuário e senhas se quiser):
-
-``` env
-# Usadas só pelo Docker Compose para criar o banco
-POSTGRES_USER=keystation
-POSTGRES_PASSWORD=keystation123
-POSTGRES_DB=ecommerce_db
-POSTGRES_PORT=5432
-
-# Conta de administrador criada pelo seed
-ADMIN_EMAIL=admin@keystation.com
-ADMIN_PASSWORD=admin12345
-
-# Conexão usada pelo Prisma e pelo app
-# Formato: postgresql://USUARIO:SENHA@HOST:PORTA/BANCO
-# Com Docker, use os mesmos valores de cima. Sem Docker, use a URL que o `prisma dev` mostra (passo 4)
-DATABASE_URL="postgresql://keystation:keystation123@localhost:5432/ecommerce_db"
-
-# Chave que assina o cookie de sessão (mínimo de 32 caracteres)
-SESSION_SECRET=cole_aqui_a_chave_gerada_pelo_comando_abaixo
-```
-
-| Variável | Para que serve |
-| :--- | :--- |
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Usuário, senha e nome do banco que o Docker cria. Sem Docker, não são usadas. |
-| `POSTGRES_PORT` | Porta do seu computador ligada ao banco do Docker (padrão `5432`). |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Login do administrador criado pelo `npx prisma db seed`. Use um e-mail válido e uma senha com pelo menos 8 caracteres. |
-| `DATABASE_URL` | Endereço do banco usado pelo app e pelo Prisma. Com Docker, usuário, senha, porta e banco são os mesmos das `POSTGRES_*`. Sem Docker, é a URL do `prisma dev`. |
-| `SESSION_SECRET` | Chave secreta da sessão de login. |
-
-Para gerar o `SESSION_SECRET`, rode o comando abaixo e cole o resultado no `.env`:
-
-``` bash
+```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-> Se a senha do banco tiver caracteres especiais (`@`, `:`, `/`, `#`...), eles precisam ser codificados no `DATABASE_URL` (ex: `@` vira `%40`). O mais simples é usar só letras e números.
+**3. Suba o banco e crie os dados de exemplo:**
 
-### 4. Subir o banco
-
-#### Opção A: com Docker
-
-``` bash
+```bash
 docker compose up -d
+npx prisma migrate deploy
+npx prisma generate
+npx prisma db seed
 ```
 
-O Docker lê o `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` e `POSTGRES_PORT` do `.env` e cria o banco já com esse usuário. Para conferir se ele está rodando:
+**4. Rode o projeto:**
 
-``` bash
-docker compose ps
-```
-
-Para parar o banco, use `docker compose down`. Os dados continuam salvos e voltam no próximo `docker compose up -d`.
-
-> Se aparecer erro de porta em uso (`port is already allocated`), já existe outro Postgres na porta 5432. Troque o `POSTGRES_PORT` para `5433` e a porta do `DATABASE_URL` também (`...@localhost:5433/ecommerce_db`).
-
-#### Opção B: sem Docker (`prisma dev`)
-
-O `prisma dev` sobe um Postgres local que vem junto com o Prisma (Prisma Postgres, que roda com o PGlite). Não precisa instalar o Postgres nem o Docker.
-
-``` bash
-npx prisma dev --name keystation --detach
-```
-
-O `--detach` deixa o banco rodando em segundo plano, e o `--name` separa os dados deste projeto de outros. O comando mostra a URL de conexão:
-
-``` text
-postgres://postgres:postgres@localhost:51214/template1?sslmode=disable
-```
-
-Copie essa URL para o `DATABASE_URL` do `.env`. A porta pode ser diferente no seu computador, então use a que aparecer aí:
-
-``` env
-DATABASE_URL="postgres://postgres:postgres@localhost:51214/template1?sslmode=disable"
-```
-
-> Use a URL que começa com `postgres://` (a TCP), não a que começa com `prisma+postgres://`. O app conecta pelo `@prisma/adapter-pg`, que só aceita a primeira.
-
-As variáveis `POSTGRES_*` do `.env` não são usadas sem Docker e podem ficar como estão.
-
-Comandos úteis do `prisma dev`:
-
-``` bash
-npx prisma dev ls                 # lista os bancos e mostra as URLs
-npx prisma dev stop keystation    # para o banco (os dados continuam salvos)
-npx prisma dev start keystation   # sobe de novo, por exemplo depois de reiniciar o computador
-npx prisma dev rm keystation      # apaga o banco e todos os dados
-```
-
-### 5. Criar as tabelas e os dados de exemplo
-
-Com o banco rodando (Docker ou `prisma dev`):
-
-``` bash
-npx prisma migrate deploy  # cria as tabelas aplicando as migrations do projeto
-npx prisma generate        # gera o Prisma Client em src/generated/prisma
-npx prisma db seed         # jogos, plataformas, gêneros e a conta de admin
-```
-
-Para **criar uma migration nova** depois de mudar o `prisma/schema.prisma`, use o `npx prisma migrate dev`:
-
-- **Com Docker:** funciona direto.
-- **Com o `prisma dev`:** não funciona com a URL `postgres://` do `.env`, porque o PGlite tem um banco só e o `migrate dev` precisa de um segundo banco temporário (dá o erro `P3005` ou `type ... already exists`). Rode passando a URL `prisma+postgres://` que aparece no `npx prisma dev ls`, só nesse comando:
-
-  ``` bash
-  npx prisma migrate dev --url "prisma+postgres://localhost:51213/?api_key=..."
-  ```
-
-### 6. Rodar o projeto
-
-``` bash
+```bash
 npm run dev
 ```
 
-Acesse http://localhost:3000. Para entrar como administrador, use o `ADMIN_EMAIL` e o `ADMIN_PASSWORD` do `.env`.
+Depois, é só acessar `http://localhost:3000`. Para entrar como administrador, use o `ADMIN_EMAIL` e o `ADMIN_PASSWORD` do `.env`.
 
-Para ver e editar os dados do banco numa interface visual:
+> O passo a passo completo, incluindo como rodar sem o Docker, está no [AGENTS.md](AGENTS.md) e nos comentários do `.env.example`.
 
-``` bash
-npx prisma studio
+### Testes
+
+Crie um arquivo `.env.test` com o `DATABASE_URL` de um banco de teste (o nome precisa ter `_test`) e rode:
+
+```bash
+npm run test:run
 ```
 
-### Testes:
+## 📁 Organização das pastas
 
-Os testes usam o Vitest e rodam contra um banco separado, para não mexer nos dados de desenvolvimento. Crie um arquivo `.env.test` na raiz do projeto só com o `DATABASE_URL` do banco de teste. O `.env.test` não vai para o git.
+| Pasta | O que tem |
+|---|---|
+| `src/app/` | Páginas da loja, da conta, do checkout e do painel administrativo |
+| `src/components/` | Componentes reutilizáveis (cards, header, sidebar, botões...) |
+| `src/core/modules/` | Regras de negócio: catálogo, carrinho, pedidos, chaves, reembolso, cupons |
+| `src/infra/` | Conexão com o banco e sessão |
+| `prisma/` | Schema, migrations e seed do banco |
+| `docs/` | Versão web publicada no GitHub Pages |
 
-O `DATABASE_URL` do `.env.test` precisa ter `_test` no texto. Sem isso, os testes param com o aviso "DATABASE_URL não aponta para um banco *_test", uma trava para nunca limpar o banco de desenvolvimento por engano.
+## 👥 Equipe
 
-**Com Docker:** use o mesmo Postgres, com o banco `ecommerce_db_test`:
+| Integrante | GitHub |
+|---|---|
+| Eduardo Nascimento | [@EduardoNascimento-Softwarecraftsman](https://github.com/EduardoNascimento-Softwarecraftsman) |
+| Felipe Carvalho Amaral | [@FelipeCarvalho989](https://github.com/FelipeCarvalho989) |
+| Geovane dos Santos Martins | [@GeovanedosSantos](https://github.com/GeovanedosSantos) |
+| Kaidor98 | [@Kaidor98](https://github.com/Kaidor98) |
+| Luccas Alberto Geraldes Andrade | [@luccas03x](https://github.com/luccas03x) |
 
-``` env
-DATABASE_URL="postgresql://keystation:keystation123@localhost:5432/ecommerce_db_test"
-```
+## 📄 Aviso
 
-E crie esse banco uma vez (troque `keystation` pelo usuário do seu `.env`):
-
-``` bash
-docker compose exec db createdb -U keystation ecommerce_db_test
-```
-
-**Com o `prisma dev`:** suba um **segundo** banco, só para os testes:
-
-``` bash
-npx prisma dev --name keystation-test --detach
-```
-
-Copie a URL `postgres://` que ele mostrar e troque o `template1` por `ecommerce_db_test`:
-
-``` env
-DATABASE_URL="postgres://postgres:postgres@localhost:51216/ecommerce_db_test?sslmode=disable"
-```
-
-> O PGlite tem um banco só e ignora o nome na URL. Trocar para `ecommerce_db_test` serve só para passar pela trava. Por isso o banco de teste **precisa** ser outro `prisma dev` (outro `--name`, outra porta). Se você usar a porta do banco de desenvolvimento, os testes apagam os seus dados.
-
-As tabelas são criadas sozinhas na primeira execução dos testes. Com o banco rodando, use:
-
-``` bash
-npm test                                          # roda e fica observando as mudanças (q para sair)
-npm run test:run                                  # roda tudo uma vez
-npx vitest run src/core/modules/product/schema.test.ts   # roda só um arquivo
-npx vitest run -t "DLC"                           # roda só os testes com "DLC" no nome
-npx vitest run --exclude "**/*.int.test.ts"       # pula os testes que usam o banco
-```
-
-Arquivos `*.test.ts` testam código puro (ex: validações do Zod) e arquivos `*.int.test.ts` testam os services contra o banco de teste. Os testes ficam ao lado do código que testam.
-
-O banco de teste continua existindo depois dos testes: as tabelas são esvaziadas antes de cada teste, então não é preciso limpar nada à mão. Só recrie o banco se uma migration já aplicada for editada:
-
-``` bash
-# com Docker
-docker compose exec db dropdb -U keystation ecommerce_db_test
-docker compose exec db createdb -U keystation ecommerce_db_test
-
-# com o prisma dev (confira se a porta da URL no .env.test mudou depois)
-npx prisma dev stop keystation-test
-npx prisma dev rm keystation-test
-npx prisma dev --name keystation-test --detach
-```
+Projeto acadêmico, sem fins comerciais. Os nomes, capas e imagens dos jogos pertencem às respectivas empresas e foram usados apenas para fins educacionais. As chaves da loja são fictícias.
