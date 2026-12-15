@@ -2,6 +2,10 @@
 <p align="center"><i>Um e-commerce de chaves digitais de jogos para Steam, PlayStation e Xbox, com cofre de chaves e reembolso automático</i></p>
 
 <p align="center">
+  <img src="docs/banner.png" alt="Telas da Keystation: o catálogo de jogos no computador, a página do Elden Ring e o cofre com as chaves no celular" width="100%">
+</p>
+
+<p align="center">
   <a href="https://luccas03x.github.io/Keystation/"><b>🔗 Acessar a Keystation no navegador</b></a>
 </p>
 
