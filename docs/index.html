@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keystation | Chaves de jogos digitais</title>
+  <meta name="description" content="Versão web do Keystation, e-commerce de chaves digitais de jogos feito como projeto A3 na Universidade São Judas Tadeu.">
+  <meta name="theme-color" content="#1E293B">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="faixa-demo">
+    Versão de demonstração: os pagamentos são simulados e os dados ficam salvos só no seu navegador.
+  </div>
+
+  <header class="topo">
+    <div class="topo-esquerda">
+      <button class="btn-menu" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"></button>
+      <a href="#/" class="logo" aria-label="Keystation, página inicial"><span class="logo-icone"></span><span class="logo-texto">Keystation</span></a>
+    </div>
+
+    <form class="busca-topo" id="busca-topo" role="search">
+      <button type="button" class="fechar-busca" id="fechar-busca" aria-label="Fechar busca"></button>
+      <div class="busca-campo">
+        <span class="busca-icone"></span>
+        <input type="search" name="q" placeholder="Buscar jogos, desenvolvedoras..." aria-label="Buscar jogos e desenvolvedoras" autocomplete="off" enterkeyhint="search">
+      </div>
+    </form>
+
+    <div class="topo-direita">
+      <button class="btn-busca" id="abrir-busca" aria-label="Abrir busca"></button>
+      <div class="acoes-usuario" id="acoes-usuario"></div>
+    </div>
+  </header>
+
+  <div class="fundo-menu" id="fundo-menu"></div>
+  <nav class="menu" id="menu" aria-label="Menu principal">
+    <p>Loja</p>
+    <a href="#/catalogo" data-icone="layout-grid">Catálogo</a>
+    <a href="#/catalogo?ofertas=1&ordem=desconto" data-icone="percent">Ofertas</a>
+    <a href="#/catalogo?ordem=lancamentos" data-icone="sparkles">Lançamentos</a>
+    <p>Plataformas</p>
+    <a href="#/catalogo?plataforma=steam" data-icone="monitor">Steam</a>
+    <a href="#/catalogo?plataforma=playstation" data-icone="gamepad-2">PlayStation</a>
+    <a href="#/catalogo?plataforma=xbox" data-icone="gamepad">Xbox</a>
+    <p>Ajuda</p>
+    <a href="#/suporte" data-icone="life-buoy">Suporte</a>
+    <a href="#/ajuda/steam" data-icone="book-open">Resgatar na Steam</a>
+    <a href="#/ajuda/reembolso" data-icone="rotate-ccw">Reembolso</a>
+    <a href="#/ajuda/termos" data-icone="file-text">Termos de Serviço</a>
+  </nav>
+
+  <main class="conteudo" id="app" tabindex="-1">
+    <noscript>Ative o JavaScript para usar a loja.</noscript>
+  </main>
+
+  <footer class="rodape">
+    <div>
+      <a href="#/" class="logo"><span class="logo-icone"></span><span class="logo-texto">Keystation</span></a>
+      <p>Projeto A3 de Sistemas de Comunicação e Redes · Universidade São Judas Tadeu · <span id="ano"></span></p>
+    </div>
+    <nav>
+      <a href="#/ajuda/termos">Termos</a>
+      <a href="#/ajuda/reembolso">Reembolso</a>
+      <a href="#/suporte">Suporte</a>
+    </nav>
+  </footer>
+
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+
+  <script src="js/icones.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/validacao.js"></script>
+  <script src="js/loja.js"></script>
+  <script>
+    // Ícones fixos do cabeçalho e do menu (o resto é desenhado pelas telas).
+    document.getElementById("btn-menu").innerHTML = icone("menu", 22);
+    document.getElementById("abrir-busca").innerHTML = icone("search", 20);
+    document.getElementById("fechar-busca").innerHTML = icone("chevron-left", 20);
+    document.querySelector(".busca-icone").innerHTML = icone("search", 20);
+    document.querySelectorAll(".logo-icone").forEach((el) => (el.innerHTML = icone("key-round", 24)));
+    document.querySelectorAll("[data-icone]").forEach((el) => el.insertAdjacentHTML("afterbegin", icone(el.dataset.icone, 18)));
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>
