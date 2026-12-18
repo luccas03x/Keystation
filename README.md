@@ -31,8 +31,6 @@ A loja tem:
 - **Painel administrativo** para cadastrar jogos, plataformas, promoções e cupons, e acompanhar pedidos, usuários e chamados
 - **Layout responsivo**, pensado também para o celular
 
-> ℹ️ **Sobre a versão no navegador:** o projeto completo precisa de um servidor Node.js e de um banco PostgreSQL. Para dar para testar a loja sem instalar nada, a pasta [`docs/`](docs/) tem uma **versão web** publicada no GitHub Pages, com os mesmos jogos, preços e regras. Nela, os pagamentos são simulados e as contas, os pedidos e as chaves ficam salvos só no navegador de quem usa. Para entrar rápido, use o botão **"Entrar com a conta de demonstração"** e teste os cupons `KEY10` e `BEMVINDO20`.
-
 ## 🔑 Como funciona uma compra
 
 1. O cliente coloca os jogos no carrinho e confirma o pedido.
@@ -52,13 +50,13 @@ A loja tem:
 - **Infraestrutura local:** Docker Compose
 - **Versão web:** HTML, CSS e JavaScript puro, publicada no GitHub Pages
 
+## 🌐 Versão web
+
+O projeto completo precisa de um servidor Node.js e de um banco PostgreSQL. Para dar para testar a loja sem instalar nada, a pasta [`docs/`](docs/) tem uma **versão web** publicada no GitHub Pages, com os mesmos jogos, preços e regras. Nela, os pagamentos são simulados e as contas, os pedidos e as chaves ficam salvos só no navegador de quem usa.
+
+É só abrir o [link da loja](https://luccas03x.github.io/Keystation/). Para entrar rápido, use o botão **"Entrar com a conta de demonstração"** e teste os cupons `KEY10` e `BEMVINDO20`.
+
 ## ▶️ Como executar
-
-### No navegador
-
-É só abrir o [link da loja](https://luccas03x.github.io/Keystation/).
-
-### No computador
 
 Você vai precisar do [Node.js](https://nodejs.org/) (na versão do arquivo `.nvmrc`) e do [Docker](https://www.docker.com/). Também dá para rodar sem o Docker, usando o `prisma dev`.
 
